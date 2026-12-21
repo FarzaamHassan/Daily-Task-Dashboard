@@ -51,7 +51,7 @@ export default function DashboardPage() {
           {/* Left: Stats & Add Task */}
           <div className="lg:col-span-1 space-y-6">
             {/* Task Stats Cards */}
-            <div class="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
                 <p className="text-indigo-600 text-3xl font-bold" id="task-count">0</p>
                 <p className="text-gray-500 text-sm mt-1">Total Tasks</p>
