@@ -1,0 +1,42 @@
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Inter'), url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap') format('stylesheet');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  src: local('Inter Bold'), url('https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap') format('stylesheet');
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1e293b;
+  --card: #f8fafc;
+  --card-foreground: #1e293b;
+  --popover: #ffffff;
+  --popover-foreground: #1e293b;
+  --primary: #1e293b;
+  --primary-foreground: #ffffff;
+  --secondary: #64748b;
+  --secondary-foreground: #1e293b;
+  --muted: #94a3b8;
+  --muted-foreground: #64748b;
+  --accent: #3b82f6;
+  --destructive: #ef4444;
+  --border: #e2e8f0;
+  --input: #f1f5f9;
+  --radius: 0.5rem;
+}
+
+/* Robots.txt content */
+robots {
+  User-agent: *
+  Allow: /
+  Disallow: /admin/
+  Sitemap: https://your-domain.com/sitemap.xml
+}
+
+/* Twitter and Open Graph meta tags should be in your layout/head */
