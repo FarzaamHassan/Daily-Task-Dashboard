@@ -29,8 +29,8 @@ export default function DashboardPage() {
     <div className="min-h-screen bg-gradient-to-b from-indigo-50 via-purple-100 to-pink-50 flex items-start">
       {/* Hero Section */}
       <div className="lg:pt-20 relative overflow-hidden w-full">
-        <div class="absolute inset-0 bg-[url('https://www.figma.com/api/mcp/asset/69282e7f-6a7c-4c58-bb2c-d9f63734d106/23305adc97f08eaa.png')] bg-cover bg-center opacity-80 blur-xl" aria-hidden="true" />
-        <div class="relative inset-0 flex flex-col items-center pt-8">
+        <div className="absolute inset-0 bg-[url('https://www.figma.com/api/mcp/asset/69282e7f-6a7c-4c58-bb2c-d9f63734d106/23305adc97f08eaa.png')] bg-cover bg-center opacity-80 blur-xl" aria-hidden="true" />
+        <div className="relative inset-0 flex flex-col items-center pt-8">
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
             Daily Task Dashboard
           </h1>
