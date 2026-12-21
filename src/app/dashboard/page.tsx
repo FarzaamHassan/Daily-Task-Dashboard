@@ -26,15 +26,56 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600 mt-2">Welcome back, {session.name}!</p>
+    <div className="min-h-screen bg-gradient-to-b from-indigo-50 via-purple-100 to-pink-50 flex items-start">
+      {/* Hero Section */}
+      <div className="lg:pt-20 relative overflow-hidden w-full">
+        <div class="absolute inset-0 bg-[url('https://www.figma.com/api/mcp/asset/69282e7f-6a7c-4c58-bb2c-d9f63734d106/23305adc97f08eaa.png')] bg-cover bg-center opacity-80 blur-xl" aria-hidden="true" />
+        <div class="relative inset-0 flex flex-col items-center pt-8">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
+            Daily Task Dashboard
+          </h1>
+          <p className="text-white/80 text-lg mb-8 max-w-xl">
+            Organize your day, track hobbies & capture ideas
+          </p>
+          <div className="flex gap-4 flex-wrap">
+            <span className="px-3 py-1 rounded text-sm font-medium bg-white/20 text-white">
+              {session.name || 'User'}
+            </span>
+          </div>
+        </div>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-        <div className="lg:col-span-3">
-          <AddTaskForm userId={session.userId} />
-          <div className="mt-8">
+
+      {/* Main Content */}
+      <div class="relative z-10 w-full max-w-7xl mx-auto px-4 py-12 lg:py-20">
+        <div class="grid lg:grid-cols-1 gap-8">
+          {/* Left: Stats & Add Task */}
+          <div class="lg:col-span-1 space-y-6">
+            {/* Task Stats Cards */}
+            <div class="grid grid-cols-2 gap-4">
+              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                <p className="text-indigo-600 text-3xl font-bold" id="task-count">0</p>
+                <p className="text-gray-500 text-sm mt-1">Total Tasks</p>
+              </div>
+              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                <p className="text-green-600 text-3xl font-bold" id="completed-count">0</p>
+                <p className="text-gray-500 text-sm mt-1">Completed</p>
+              </div>
+              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                <p className="text-purple-600 text-3xl font-bold" id="hobby-count">0</p>
+                <p className="text-gray-500 text-sm mt-1">Hobbies</p>
+              </div>
+              <div className="bg-white rounded-lg p-6 shadow-sm border border-gray-200">
+                <p className="text-pink-600 text-3xl font-bold" id="idea-count">0</p>
+                <p className="text-gray-500 text-sm mt-1">Ideas</p>
+              </div>
+            </div>
+
+            {/* Add Task Form */}
+            <AddTaskForm userId={session.userId} />
+          </div>
+
+          {/* Right: Task List */}
+          <div class="lg:col-span-1 space-y-6">
             <TaskList userId={session.userId} />
           </div>
         </div>
