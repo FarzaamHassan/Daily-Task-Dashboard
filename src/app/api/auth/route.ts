@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { createSessionToken } from '@/lib/session'
 
 export async function POST(request: NextRequest) {
   const body = await request.json()
@@ -38,6 +39,15 @@ export async function POST(request: NextRequest) {
         'Set-Cookie',
         `sb-session=${data.session.access_token}; Path=/; Max-Age=${Math.floor(data.session.expires_in)}; HttpOnly; SameSite=Lax`
       )
+      const sessionToken = createSessionToken({
+        userId: data.user.id,
+        email: data.user.email || '',
+        name: data.user.user_metadata?.name || '',
+      })
+      res.headers.set(
+        'Set-Cookie',
+        `session=${sessionToken}; Path=/; Max-Age=${Math.floor(data.session.expires_in)}; HttpOnly; SameSite=Lax`
+      )
     }
     return res
   }
@@ -57,6 +67,15 @@ export async function POST(request: NextRequest) {
       res.headers.set(
         'Set-Cookie',
         `sb-session=${data.session.access_token}; Path=/; Max-Age=${Math.floor(data.session.expires_in)}; HttpOnly; SameSite=Lax`
+      )
+      const sessionToken = createSessionToken({
+        userId: data.user.id,
+        email: data.user.email || '',
+        name: data.user.user_metadata?.name || '',
+      })
+      res.headers.set(
+        'Set-Cookie',
+        `session=${sessionToken}; Path=/; Max-Age=${Math.floor(data.session.expires_in)}; HttpOnly; SameSite=Lax`
       )
     }
     return res
