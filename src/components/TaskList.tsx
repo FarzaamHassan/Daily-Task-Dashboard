@@ -18,7 +18,7 @@ export default function TaskList({ userId }: Props) {
         const params = filter === 'all' ? '' : `?filter=${filter}`
         const res = await fetch(`/api/tasks${params}`)
         const data = await res.json()
-        if (data.success) setTasks(data.tasks)
+        if (data.success && Array.isArray(data.tasks)) setTasks(data.tasks)
       } catch {
         // ignore
       } finally {
@@ -39,10 +39,13 @@ export default function TaskList({ userId }: Props) {
   })
 
   async function toggleTask(task: Task) {
-    const res = await fetch(`/api/tasks/${task.id}`, {
+    const res = await fetch('/api/tasks', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ completed: !task.completed }),
+      body: JSON.stringify({
+        id: task.id,
+        completed: !task.completed,
+      }),
     })
     const data = await res.json()
     if (data.success) setTasks(tasks.map((t) => (t.id === task.id ? { ...t, completed: !t.completed } : t)))
@@ -50,7 +53,11 @@ export default function TaskList({ userId }: Props) {
 
   async function deleteTask(id: string) {
     if (!confirm('Delete this task?')) return
-    const res = await fetch(`/api/tasks?id=${encodeURIComponent(id)}`, { method: 'DELETE' })
+    const res = await fetch('/api/tasks', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    })
     const data = await res.json()
     if (data.success) setTasks(tasks.filter((t) => t.id !== id))
   }

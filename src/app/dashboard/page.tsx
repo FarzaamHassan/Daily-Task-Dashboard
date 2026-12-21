@@ -16,7 +16,7 @@ export default function DashboardPage() {
     )
   }
 
-  if (!session) {
+  if (!session || !session.userId || !session.name) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen">
         <p className="text-gray-600 mb-4">Please sign in to continue</p>
