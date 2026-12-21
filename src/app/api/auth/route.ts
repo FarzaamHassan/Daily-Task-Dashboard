@@ -23,20 +23,22 @@ export async function POST(request: NextRequest) {
     }
   )
 
-  if (action === 'login') {
+    if (action === 'login') {
     const { data, error } = await supabase.auth.signInWithPassword({
       email,
       password,
     })
-    if (error || !data.session) {
-      return NextResponse.json({ success: false, message: 'Invalid credentials' }, { status: 401 })
+    if (error || !data.user) {
+      return NextResponse.json({ success: false, message: error?.message || 'Invalid credentials' }, { status: 401 })
     }
     
     const res = NextResponse.json({ success: true, user: data.user })
-    res.headers.set(
-      'Set-Cookie',
-      `sb-session=${data.session!.access_token}; Path=/; Max-Age=${Math.floor(data.session!.expires_in)}; HttpOnly`
-    )
+    if (data.session) {
+      res.headers.set(
+        'Set-Cookie',
+        `sb-session=${data.session.access_token}; Path=/; Max-Age=${Math.floor(data.session.expires_in)}; HttpOnly; SameSite=Lax`
+      )
+    }
     return res
   }
 
@@ -47,14 +49,16 @@ export async function POST(request: NextRequest) {
       options: { data: { name } },
     })
     if (error || !data.user) {
-      return NextResponse.json({ success: false, message: 'Email already exists' }, { status: 409 })
+      return NextResponse.json({ success: false, message: error?.message || 'Email already exists' }, { status: 409 })
     }
     
     const res = NextResponse.json({ success: true, user: data.user })
-    res.headers.set(
-      'Set-Cookie',
-      `sb-session=${data.session!.access_token}; Path=/; Max-Age=${Math.floor(data.session!.expires_in)}; HttpOnly`
-    )
+    if (data.session) {
+      res.headers.set(
+        'Set-Cookie',
+        `sb-session=${data.session.access_token}; Path=/; Max-Age=${Math.floor(data.session.expires_in)}; HttpOnly; SameSite=Lax`
+      )
+    }
     return res
   }
 
