@@ -46,7 +46,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Main Content */}
-      <div class="relative z-10 w-full max-w-7xl mx-auto px-4 py-12 lg:py-20">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-12 lg:py-20">
         <div class="grid lg:grid-cols-1 gap-8">
           {/* Left: Stats & Add Task */}
           <div class="lg:col-span-1 space-y-6">
